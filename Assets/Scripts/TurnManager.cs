@@ -29,12 +29,6 @@ public class TurnManager : MonoBehaviour
             _canMove = true;
             _isMoving = false;
             moves.Clear();
-            UpdateUI();
-        });
-
-        OnStartTurn.AddListener((player) =>
-        {
-            UpdateUI();
         });
 
         OnEndTurn.AddListener((player) =>
@@ -54,6 +48,12 @@ public class TurnManager : MonoBehaviour
         AddMoveToQueue(MoveType.Wait);
     }
 
+    public void StartTurn()
+    {
+        OnStartTurn.Invoke(GameManager.Instance.ActivePlayer);
+        UpdateUI();
+    }
+
     public void OnMovementEnded()
     {
         OnEndTurn.Invoke(GameManager.Instance.ActivePlayer);
@@ -64,8 +64,7 @@ public class TurnManager : MonoBehaviour
             return;
         }
 
-        OnStartTurn.Invoke(GameManager.Instance.ActivePlayer);
-
+        StartTurn();
         MakeNextMove();
     }
 

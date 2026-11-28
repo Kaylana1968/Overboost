@@ -27,14 +27,18 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        OnStartRound.Invoke(Players[0]);
-        TurnManager.Instance.OnStartTurn.Invoke(ActivePlayer);
+        StartRound(Players[0]);
     }
 
     public void GoOnNextRound()
     {
-        OnStartRound.Invoke(Players[0] == ActivePlayer ? Players[1] : Players[0]);
-        TurnManager.Instance.OnStartTurn.Invoke(ActivePlayer);
+        StartRound(Players[0] == ActivePlayer ? Players[1] : Players[0]);
+    }
+
+    void StartRound(PlayerController player)
+    {
+        OnStartRound.Invoke(player);
+        TurnManager.Instance.StartTurn();
     }
 
     public void OnFinishReached()
