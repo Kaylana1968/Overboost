@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EndScreenManager : MonoBehaviour
 {
@@ -31,5 +32,15 @@ public class EndScreenManager : MonoBehaviour
         {
             WinnerText.text = "Player 2 wins";
         }
+    }
+
+    public void Replay()
+    {
+        SceneManager.LoadScene("Game");
+    }
+
+    public void ToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }

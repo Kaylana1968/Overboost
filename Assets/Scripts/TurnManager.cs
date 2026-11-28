@@ -73,7 +73,6 @@ public class TurnManager : MonoBehaviour
     {
         if (!_canMove)
         {
-            print("beute1");
             return;
         }
 
@@ -82,7 +81,6 @@ public class TurnManager : MonoBehaviour
 
         if (_isMoving)
         {
-            print("beute2");
             return;
         }
 
@@ -103,7 +101,6 @@ public class TurnManager : MonoBehaviour
     {
         if (_currentMove >= moves.Count)
         {
-            print("beute3");
             return;
         }
 
