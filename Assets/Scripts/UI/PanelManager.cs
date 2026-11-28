@@ -11,7 +11,7 @@ public class PanelManager : MonoBehaviour
     RawImage FirstImage;
     [SerializeField]
     TMP_Text FirstDescription;
-    
+
     [Header("Second boost")]
     [SerializeField]
     TMP_Text SecondTitle;
@@ -25,9 +25,20 @@ public class PanelManager : MonoBehaviour
         FirstTitle.text = boost1.BoostName;
         FirstImage.texture = boost1.Image;
         FirstDescription.text = boost1.Description;
-        
+
         SecondTitle.text = boost2.BoostName;
         SecondImage.texture = boost2.Image;
         SecondDescription.text = boost2.Description;
+    }
+
+    public void Empty()
+    {
+        FirstTitle.text = "";
+        FirstImage.texture = null;
+        FirstDescription.text = "";
+
+        SecondTitle.text = "";
+        SecondImage.texture = null;
+        SecondDescription.text = "";
     }
 }

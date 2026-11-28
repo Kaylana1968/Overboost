@@ -21,10 +21,7 @@ public class BoostScreenManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-    }
 
-    void Start()
-    {
         GameManager.Instance.OnEndRound.AddListener((player) => GenerateBoostFor(player.gameObject));
     }
 
@@ -48,6 +45,7 @@ public class BoostScreenManager : MonoBehaviour
         player1 = player;
         selectedBoost1 = null;
         selectedBoost2 = null;
+        Panel.Empty();
 
         List<Boost> playerChoices = GetThreeRandomBoosts();
         List<Boost> opponentChoices = GetThreeRandomBoosts();

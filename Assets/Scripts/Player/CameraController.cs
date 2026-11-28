@@ -10,7 +10,7 @@ public class CameraController : MonoBehaviour
 
     private Transform _activePlayer;
 
-    void Start()
+    void Awake()
     {
         GameManager.Instance.OnStartRound.AddListener((player) => _activePlayer = player.transform);
     }

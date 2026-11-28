@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         OnStartRound.Invoke(Players[0]);
+        TurnManager.Instance.OnStartTurn.Invoke(ActivePlayer);
     }
 
     public void GoOnNextRound()

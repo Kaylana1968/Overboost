@@ -21,10 +21,7 @@ public class TurnManager : MonoBehaviour
         Instance = this;
         OnStartTurn = new();
         OnEndTurn = new();
-    }
 
-    void Start()
-    {
         GameManager.Instance.OnStartRound.AddListener((player) =>
         {
             _currentTurn = 0;
@@ -76,6 +73,7 @@ public class TurnManager : MonoBehaviour
     {
         if (!_canMove)
         {
+            print("beute1");
             return;
         }
 
@@ -84,6 +82,7 @@ public class TurnManager : MonoBehaviour
 
         if (_isMoving)
         {
+            print("beute2");
             return;
         }
 
@@ -104,6 +103,7 @@ public class TurnManager : MonoBehaviour
     {
         if (_currentMove >= moves.Count)
         {
+            print("beute3");
             return;
         }
 
@@ -112,6 +112,7 @@ public class TurnManager : MonoBehaviour
 
     void MakeMove(MoveType move)
     {
+            print("moving");
         _isMoving = true;
 
         if (move == MoveType.Walk)
