@@ -1,11 +1,11 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerController))]
 public class Turbo : MonoBehaviour
 {
     private PlayerController _playerController;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         _playerController = GetComponent<PlayerController>();
         _playerController.PlayerStat.AddMultiplier(1.5f);

@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
     public void GoOnNextRound()
     {
         OnStartRound.Invoke(Players[0] == ActivePlayer ? Players[1] : Players[0]);
+        TurnManager.Instance.OnStartTurn.Invoke(ActivePlayer);
     }
 
     public void OnFinishReached()

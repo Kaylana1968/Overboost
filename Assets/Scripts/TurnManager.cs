@@ -109,7 +109,6 @@ public class TurnManager : MonoBehaviour
 
     void MakeMove(MoveType move)
     {
-            print("moving");
         _isMoving = true;
 
         if (move == MoveType.Walk)
