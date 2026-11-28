@@ -51,7 +51,8 @@ public class TurnManager : MonoBehaviour
     public void StartTurn()
     {
         OnStartTurn.Invoke(GameManager.Instance.ActivePlayer);
-        UpdateUI();
+        UpdateMoveUI();
+        UpdateSpeedUI();
     }
 
     public void OnMovementEnded()
@@ -89,6 +90,7 @@ public class TurnManager : MonoBehaviour
     void IncrementTurn()
     {
         _currentTurn++;
+        UpdateMoveUI();
         
         if (_currentTurn == GameManager.Instance.ActivePlayer.PlayerStat.TurnCount)
         {
@@ -120,9 +122,13 @@ public class TurnManager : MonoBehaviour
         }
     }
 
-    void UpdateUI()
+    void UpdateMoveUI()
     {
         GameUIManager.Instance.UpdateMoveText(string.Format("{0} / {1}", _currentTurn, GameManager.Instance.ActivePlayer.PlayerStat.TurnCount));
+    }
+
+    void UpdateSpeedUI()
+    {
         GameUIManager.Instance.UpdateSpeedText(GameManager.Instance.ActivePlayer.PlayerStat.Speed.ToString());
     }
 }
